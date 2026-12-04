@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	"os/exec"
+	"runtime"
 	"time"
 )
 
@@ -42,7 +44,30 @@ func main() {
 	mux.HandleFunc("POST /api/apply-zone-license", HandleApplyZoneLicense)
 
 	log.Printf("Server listening on port :8000")
-	http.ListenAndServe(":8000", mux)
+
+	// Give the listener a moment to come up, then open the site for the user.
+	go func() {
+		time.Sleep(500 * time.Millisecond)
+		if err := openBrowser("http://localhost:8000"); err != nil {
+			log.Printf("Could not open browser automatically: %v", err)
+		}
+	}()
+
+	if err := http.ListenAndServe(":8000", mux); err != nil {
+		log.Fatal(err)
+	}
+}
+
+// openBrowser launches the user's default browser at the given URL.
+func openBrowser(url string) error {
+	switch runtime.GOOS {
+	case "windows":
+		return exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+	case "darwin":
+		return exec.Command("open", url).Start()
+	default:
+		return exec.Command("xdg-open", url).Start()
+	}
 }
 
 func HomePage(w http.ResponseWriter, r *http.Request) {
@@ -62,7 +87,7 @@ func SignUpPage(w http.ResponseWriter, r *http.Request) {
 }
 
 func SignInPage(w http.ResponseWriter, r *http.Request) {
-	renderTemplate(w, "login.html", nil)
+	renderTemplate(w, "Login.html", nil)
 }
 
 func ZoneLicense(w http.ResponseWriter, r *http.Request) {

@@ -1,178 +1,894 @@
+/* ==========================================================================
+   Filename: Gov_Project.css
+   Government Project - shared global stylesheet
 
-/* Filename: Gov_Project.css */
+   A responsive theme built on the original green/teal palette.
+   Sizing, spacing and breakpoints use rem/em units so the layout scales
+   cleanly with the user's font settings and with different screen sizes.
+   ========================================================================== */
+
+/* ==========================================================================
+   1. Design tokens
+   ========================================================================== */
+:root {
+    /* Brand palette */
+    --green-900: #063a2b;
+    --green-800: #07503a;
+    --green-700: #0b6b4f;
+    --teal-700: #0f766e;
+    --teal-500: #2a9d8f;
+    --gold-600: #b8862f;
+    --gold-500: #d9a441;
+    --gold-200: #f2cf87;
+
+    /* Text and surfaces */
+    --ink-900: #16231e;
+    --ink-700: #35443e;
+    --ink-500: #5c6b65;
+    --line: #dfe7e3;
+    --surface: #ffffff;
+    --surface-alt: #f4f8f6;
+    --surface-tint: #eef7f2;
+
+    /* Shape and depth */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.9rem;
+    --radius-lg: 1.25rem;
+    --radius-pill: 999rem;
+    --shadow-sm: 0 0.125rem 0.5rem rgba(6, 58, 43, 0.06);
+    --shadow-md: 0 0.75rem 1.75rem rgba(6, 58, 43, 0.1);
+    --shadow-lg: 0 1.25rem 2.75rem rgba(6, 58, 43, 0.16);
+
+    /* Layout */
+    --content-width: 72rem;
+    --transition: 180ms ease;
+
+    /* Type */
+    --font-body: "Segoe UI", "Helvetica Neue", Arial, Helvetica, sans-serif;
+    --font-heading: "Segoe UI Semibold", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ==========================================================================
+   2. Reset and base elements
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 100%;
+    line-height: 1.15;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+}
 
 body {
-    font-family: Arial, Helvetica, sans-serif; 
-    line-height: 1.6; 
-    color: #222222; 
-    background-color: #ffffff; 
-    background-attachment: fixed;
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--ink-700);
+    background-color: var(--surface-alt);
+    background-image:
+        radial-gradient(circle at 12% 0%, rgba(42, 157, 143, 0.12), transparent 42%),
+        radial-gradient(circle at 88% 0%, rgba(217, 164, 65, 0.12), transparent 38%),
+        linear-gradient(180deg, #eef7f2 0%, #f8fbfa 38%, #f4f8f6 100%);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: var(--green-700);
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+}
+
+a:hover {
+    color: var(--green-800);
+}
+
+:focus-visible {
+    outline: 0.1875rem solid var(--teal-500);
+    outline-offset: 0.1875rem;
+    border-radius: 0.25rem;
+}
+
+::selection {
+    color: var(--surface);
+    background-color: var(--teal-700);
+}
+
+/* ==========================================================================
+   3. Page shell
+   ========================================================================== */
+div#Container {
+    position: relative;
+    flex: 1 0 auto;
+    display: flex;
+    flex-direction: column;
+    width: min(calc(100% - 2rem), var(--content-width));
+    margin: clamp(1rem, 3vw, 2rem) auto;
+    overflow: hidden;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+/* Older sign-up markup wraps #Container in an extra .Container div. */
+.Container {
+    width: 100%;
+}
+
+/* ==========================================================================
+   4. Header
+   ========================================================================== */
+header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: clamp(7rem, 18vw, 11rem);
+    padding: clamp(1.5rem, 4vw, 2.5rem) 1.25rem;
+    text-align: center;
+    color: #ffffff;
+    background-image:
+        linear-gradient(135deg, rgba(6, 58, 43, 0.94), rgba(15, 118, 110, 0.82)),
+        url("../images/Cover_Image.png");
+    background-repeat: no-repeat;
     background-position: center center;
+    background-size: cover;
+}
+
+/* Thin tricolour accent along the bottom of the header. */
+header::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 0.3rem;
+    background: linear-gradient(90deg, var(--gold-500), var(--gold-200), var(--teal-500));
+}
+
+header img,
+div#Container header img {
+    width: clamp(4.5rem, 9vw, 6.5rem);
+    height: auto;
+    padding: 0.6rem;
+    object-fit: contain;
+    background-color: rgba(255, 255, 255, 0.96);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.22);
+}
+
+header h1 {
+    margin: 0.5rem 0 0;
+    color: #ffffff;
+    text-shadow: 0 0.0625rem 0.125rem rgba(0, 0, 0, 0.3);
+}
+
+div#imageHead {
+    width: 100%;
+}
+
+/* ==========================================================================
+   5. Navigation
+   ========================================================================== */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.6rem clamp(0.75rem, 2vw, 1.5rem);
+    text-align: center;
+    background-image: linear-gradient(90deg, var(--green-800), var(--green-700) 55%, var(--teal-700));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: inset 0 -0.0625rem 0 rgba(255, 255, 255, 0.06);
+}
+
+nav p {
+    margin: 0;
+}
+
+nav a,
+nav .current {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 0.55em 1.15em;
+    color: #e9f7f2;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    border-radius: var(--radius-pill);
+    transition: color var(--transition), background-color var(--transition), transform var(--transition);
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.14);
+    transform: translateY(-0.0625rem);
+}
+
+nav .current {
+    color: #ffffff;
+    font-size: 1.1rem;
+    background-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
 }
 
 .current {
-    color: #ffffff; 
-    font-weight: bold; 
+    color: #ffffff;
+    font-weight: 700;
 }
 
-
-div#Container{
-    padding: 10px;
-    width: 800px ;
-    margin: 15px auto;
-    background-color: #ffffff;
-	
+/* ==========================================================================
+   6. Main content
+   ========================================================================== */
+#Container > main {
+    flex: 1 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    align-content: start;
+    gap: clamp(1rem, 2.2vw, 1.5rem);
+    padding: clamp(1.25rem, 3.2vw, 2.75rem);
 }
 
-div#Container img {
-	width: 100px;
+/* Full-width content that should not sit inside a card grid track. */
+#Container > main > h1,
+#Container > main > h2,
+#Container > main > p,
+#Container > main > ol,
+#Container > main > form,
+#Container > main > hr {
+    grid-column: 1 / -1;
 }
 
-header {
-    text-align: center; 
-	 background-image: url("../images/Cover_Image.png");
-	  background-repeat: no-repeat;
-    background-size: Window;
-	
-	
+#Container > main > br {
+    display: none;
 }
 
- div#imageHead{
-	width: 100%;
-position: center;
-}
-
- header h1{
-   margin-top: 0.5rem;
-   text-shadow: 0px 1px 1px rgba(0,0,0,0.30);
- }
-
-nav {
-   background-color: green; 
-    text-align: center; 
-    padding: 0.5rem 0.75rem 0.5rem 0.75rem;
-    border-bottom-left-radius: 0.5rem;
-    border-bottom-right-radius: 0.5rem;
-	width: 726px;
-}
-
-nav a, nav .current{
-    padding: 10px;
-    width: 800px ;
-    margin: 15px auto;
-    border-radius: 0.375rem;
-}
-
- main a:hover {
-    background-color: rgba(255,255,255,0.12);
-	color: blue;
- }
- 
- section#LoginPage a, section#SignUpPage a {
-	 
-	 font-size: 40px;
-	 color: white;
-	 text-decoration: none;
-	 position: center;
-	
- }
- 
- section#LoginPage, section#SignUpPage {
-	margin-left: 250px;
-	margin-top: 20px;
-    display: inline-block; /* Essential for padding/borders to work well */
-    padding: 10px 20px;
-    border: 2px solid green;
-	 background-color: green;
-    border-radius: 15px; /* Adjust this value for more or less curve */
-    color: green;
- }
-
-
-nav .current {
-	color: white;
-	font-size: 27px;
-}
-
-ol {
-	margin-left: 300px;
-}
-
- main section{
-    margin: 0.5rem;
-    padding: 1rem 1.25rem 1rem 1.25rem;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0px 2px 10px rgba(0,0,0,0.06);
- }
- 
- main p {
-	 font-size: 20px;
- }
-	
 main h1 {
-		text-align: center;	
- }
+    margin: 0 0 0.5rem;
+    color: var(--green-800);
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-align: center;
+}
 
 main h2 {
-    color: #0f766e; 
-    font-variant: small-caps; 
+    margin: 0 0 0.5rem;
+    color: var(--teal-700);
+    font-family: var(--font-heading);
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-variant: small-caps;
+    letter-spacing: 0.03em;
+    line-height: 1.3;
+}
+
+/* The first heading on the landing pages acts as a page title. */
+#Container > main > h2:first-child {
+    margin-bottom: 0.25rem;
+    color: var(--green-800);
+    font-size: clamp(1.75rem, 4vw, 2.3rem);
+    font-variant: normal;
+    letter-spacing: -0.015em;
+}
+
+#Container > main > h2:first-child + p {
+    margin-bottom: 0.5rem;
+    color: var(--ink-500);
+    font-size: 1.1rem;
+}
+
+main p {
+    margin: 0 0 0.75rem;
+    font-size: clamp(1rem, 1.4vw, 1.075rem);
+}
+
+main p:last-child {
+    margin-bottom: 0;
+}
+
+main a {
+    color: var(--green-700);
+    font-weight: 600;
+}
+
+main a:hover {
+    color: var(--green-800);
 }
 
 h2 a {
-	text-decoration: none;
-	color: #2a9d8f;
+    color: inherit;
+    text-decoration: none;
 }
 
-form#Login {
-	
-	margin-left: 300px;
-	padding: 8px;
-	border-radius: 4px;
-	display: grid;
-	width: 75px;
+h2 a:hover {
+    color: var(--green-800);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
 }
 
-form#Login button {
-	padding: 20px 40px;
-	border-radius: 50px;
-	background-color: green;
-	color: white;
-	border-color: none;
-	
+/* Content cards */
+main section {
+    position: relative;
+    margin: 0;
+    padding: clamp(1.1rem, 2.4vw, 1.6rem);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 0.28rem solid var(--teal-500);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
-form#LogForm, section#login, form#signUp {
-	display: grid;
-	margin: auto;
-	gap: 0.5em;
-	width: fit-content;
+main section:hover {
+    border-left-color: var(--gold-500);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-0.2rem);
 }
 
-
-section#Permits blockquote{
-   margin: 0.75rem 0 0.75rem;
-    padding: 1rem;
-    background-color: #f8fafc;
-    border-left: 6px solid #0f766e;
+/* Call-to-action links that sit directly inside a card (e.g. "Apply Now"). */
+main section > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0.75rem;
+    padding: 0.65em 1.25em;
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    background-image: linear-gradient(135deg, var(--green-700), var(--teal-700));
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0.35rem 0.9rem rgba(11, 107, 79, 0.24);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
 }
 
+main section > a:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+    box-shadow: 0 0.5rem 1.2rem rgba(11, 107, 79, 0.32);
+    transform: translateY(-0.125rem);
+}
+
+/* Blockquotes inside content cards */
+main blockquote,
+section#Permits blockquote {
+    margin: 1rem 0 0;
+    padding: 1rem 1.15rem;
+    color: var(--ink-700);
+    background-color: var(--surface-tint);
+    border-left: 0.3rem solid var(--teal-700);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+}
+
+main blockquote q,
 section#Licences blockquote q {
-    font-style: italic; 
+    font-style: italic;
 }
 
+/* ==========================================================================
+   7. Landing page cards and account actions
+   ========================================================================== */
+section#Permits,
+section#Licenses {
+    display: grid;
+    place-items: center;
+    min-height: 9rem;
+    text-align: center;
+    background-image: linear-gradient(160deg, #ffffff, var(--surface-tint));
+    border-left-color: var(--gold-500);
+}
 
-   
+section#Permits h2,
+section#Licenses h2 {
+    margin: 0;
+    font-size: clamp(1.35rem, 3vw, 1.75rem);
+    font-variant: normal;
+    letter-spacing: 0.01em;
+}
+
+section#Permits h2 a::after,
+section#Licenses h2 a::after {
+    content: " \2192";
+    color: var(--gold-500);
+}
+
+/* Login / sign-up buttons on the welcome page */
+section#LoginPage,
+section#SignUpPage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+section#LoginPage:hover,
+section#SignUpPage:hover {
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+section#LoginPage > a,
+section#SignUpPage > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 3.5em;
+    padding: 1em 2em;
+    color: #ffffff;
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    text-align: center;
+    text-decoration: none;
+    background-image: linear-gradient(135deg, var(--green-700), var(--teal-700));
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+section#LoginPage > a:hover,
+section#SignUpPage > a:hover {
+    color: #ffffff;
+    filter: brightness(1.06);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-0.125rem);
+}
+
+section#SignUpPage > a {
+    color: var(--ink-900);
+    background-image: linear-gradient(135deg, var(--gold-600), var(--gold-500));
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+section#SignUpPage > a:hover {
+    color: var(--ink-900);
+}
+
+/* ==========================================================================
+   8. Breadcrumb lists
+   ========================================================================== */
+main ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75em;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main ol li {
+    margin: 0;
+}
+
+main ol h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-variant: normal;
+    letter-spacing: 0;
+}
+
+main ol a {
+    display: inline-block;
+    padding: 0.4em 0.95em;
+    color: var(--teal-700);
+    font-weight: 600;
+    text-decoration: none;
+    background-color: var(--surface-tint);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-pill);
+    transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+}
+
+main ol a:hover {
+    color: #ffffff;
+    background-color: var(--green-700);
+    border-color: transparent;
+}
+
+/* ==========================================================================
+   9. Forms (login and sign-up)
+   ========================================================================== */
+form#Login,
+form#signIn,
+form#signUp {
+    display: grid;
+    gap: 0.45rem;
+    width: min(100%, 30rem);
+    margin: 0 auto;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 0.28rem solid var(--teal-500);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+form#Login br,
+form#signIn br,
+form#signUp br {
+    display: none;
+}
+
+form#Login h2,
+form#signIn h2,
+form#signUp h2 {
+    margin: 0 0 0.5rem;
+}
+
+form {
+    font-family: inherit;
+}
+
+form label {
+    color: var(--green-800);
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+form input:not([type="checkbox"]):not([type="radio"]),
+form select,
+form textarea {
+    width: 100%;
+    padding: 0.75em 1em;
+    color: var(--ink-900);
+    font: inherit;
+    background-color: #fbfdfc;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+
+form input::placeholder,
+form textarea::placeholder {
+    color: #9aa8a2;
+}
+
+form input:not([type="checkbox"]):not([type="radio"]):focus,
+form select:focus,
+form textarea:focus {
+    background-color: #ffffff;
+    border-color: var(--teal-500);
+    outline: none;
+    box-shadow: 0 0 0 0.2rem rgba(42, 157, 143, 0.18);
+}
+
+form input:user-invalid,
+form select:user-invalid,
+form textarea:user-invalid {
+    border-color: #b42318;
+    box-shadow: 0 0 0 0.2rem rgba(180, 35, 24, 0.12);
+}
+
+form textarea {
+    min-height: 6.5rem;
+    resize: vertical;
+}
+
+form select {
+    padding-right: 2.6em;
+    appearance: none;
+    cursor: pointer;
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--ink-500) 50%),
+        linear-gradient(135deg, var(--ink-500) 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-position:
+        calc(100% - 1.2em) center,
+        calc(100% - 0.85em) center;
+    background-size: 0.4em 0.4em;
+}
+
+form input[type="checkbox"],
+form input[type="radio"] {
+    width: 1.05em;
+    height: 1.05em;
+    margin-right: 0.45em;
+    accent-color: var(--green-700);
+    vertical-align: middle;
+}
+
+form label:has(> input[type="checkbox"]),
+form label:has(> input[type="radio"]) {
+    display: flex;
+    align-items: center;
+    gap: 0.45em;
+    margin-top: 0.35rem;
+    color: var(--ink-700);
+    font-weight: 500;
+}
+
+form button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    gap: 0.5em;
+    min-width: 9rem;
+    margin-top: 0.65rem;
+    padding: 0.8em 1.6em;
+    color: #ffffff;
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    background-image: linear-gradient(135deg, var(--green-700), var(--teal-700));
+    border: 0;
+    border-radius: var(--radius-pill);
+    box-shadow: 0 0.35rem 0.9rem rgba(11, 107, 79, 0.28);
+    transition: transform var(--transition), box-shadow var(--transition), filter var(--transition);
+}
+
+form button:hover {
+    filter: brightness(1.05);
+    box-shadow: 0 0.5rem 1.2rem rgba(11, 107, 79, 0.34);
+    transform: translateY(-0.125rem);
+}
+
+form button:active {
+    box-shadow: 0 0.2rem 0.5rem rgba(11, 107, 79, 0.24);
+    transform: translateY(0);
+}
+
+/* Keep the old button rule working where the selector is still referenced. */
+form#Login button {
+    padding: 0.8em 1.6em;
+    color: #ffffff;
+    background-color: var(--green-700);
+    border: 0;
+    border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   10. Application pages
+   ========================================================================== */
+body > main {
+    flex: 1 0 auto;
+    width: min(calc(100% - 2rem), 56rem);
+    margin: clamp(1.5rem, 4vw, 3rem) auto;
+}
+
+#FormContainer {
+    padding: clamp(1.25rem, 3.5vw, 2.5rem);
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 0.35rem solid var(--teal-500);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+}
+
+#FormContainer h1 {
+    margin-top: 0;
+}
+
+form#LogForm {
+    display: grid;
+    gap: 1.25rem;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: none;
+}
+
+form#LogForm > div {
+    display: grid;
+    gap: 1.25rem;
+}
+
+form#LogForm section#login {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+}
+
+form#LogForm section#login:hover {
+    border-color: transparent;
+    box-shadow: none;
+    transform: none;
+}
+
+form#LogForm section#login h2 {
+    margin-bottom: 0.5rem;
+}
+
+form#LogForm button {
+    justify-self: center;
+}
+
+/* ==========================================================================
+   11. Footer
+   ========================================================================== */
 footer {
     display: grid;
     justify-items: center;
-    text-align: center; 
-    font-size: 0.8rem; 
-    margin-top: 1.5rem;
-    background: #f8fafc;
-    border-top: 3px solid #e5e7eb;
-    padding: 0.75rem;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding: clamp(0.9rem, 2vw, 1.25rem);
+    color: var(--ink-500);
+    font-size: 0.85rem;
+    text-align: center;
+    background-image: linear-gradient(180deg, #f8fbfa, var(--surface-tint));
+    border-top: 1px solid var(--line);
 }
 
-footer a:link, footer a:visited {
-    color: #0f766e; 
+footer p {
+    margin: 0;
+}
+
+footer a:link,
+footer a:visited {
+    color: var(--teal-700);
+}
+
+footer a:hover {
+    color: var(--green-800);
+}
+
+footer hr {
+    width: 100%;
+    margin: 0 0 0.5rem;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+/* Standalone application pages have no #Container wrapper. */
+body > footer {
+    width: min(calc(100% - 2rem), 56rem);
+    margin: 0 auto clamp(1rem, 3vw, 2rem);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   12. Responsive adjustments
+   ========================================================================== */
+@media (max-width: 48em) {
+    div#Container {
+        width: min(calc(100% - 1rem), var(--content-width));
+        margin: 0.5rem auto;
+        border-radius: var(--radius-md);
+    }
+
+    #Container > main {
+        grid-template-columns: 1fr;
+        padding: 1.25rem;
+    }
+
+    header {
+        min-height: 6.5rem;
+        padding: 1.25rem;
+    }
+
+    nav {
+        padding: 0.5rem 0.75rem;
+    }
+
+    nav .current {
+        font-size: 1rem;
+    }
+
+    body > main {
+        width: min(calc(100% - 1rem), 56rem);
+        margin: 1rem auto;
+    }
+
+    body > footer {
+        width: min(calc(100% - 1rem), 56rem);
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 30em) {
+    main h1 {
+        font-size: 1.55rem;
+    }
+
+    main section {
+        padding: 1rem;
+    }
+
+    form#Login,
+    form#signIn,
+    form#signUp {
+        padding: 1.1rem;
+    }
+
+    section#LoginPage > a,
+    section#SignUpPage > a {
+        width: 100%;
+        font-size: 1.05rem;
+    }
+
+    #FormContainer {
+        padding: 1.1rem;
+    }
+}
+
+@media (min-width: 60em) {
+    #Container > main {
+        gap: 1.5rem;
+    }
+
+    section#Permits,
+    section#Licenses {
+        min-height: 10rem;
+    }
+}
+
+/* ==========================================================================
+   13. Motion and printing preferences
+   ========================================================================== */
+@media (hover: none) {
+    main section:hover,
+    main section > a:hover,
+    form button:hover,
+    section#LoginPage > a:hover,
+    section#SignUpPage > a:hover {
+        box-shadow: var(--shadow-sm);
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.001ms !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+@media print {
+    body {
+        background: none;
+    }
+
+    div#Container,
+    #FormContainer {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    nav,
+    footer {
+        display: none;
+    }
 }
